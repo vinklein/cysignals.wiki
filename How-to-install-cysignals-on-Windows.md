@@ -48,7 +48,9 @@ Choose ```MinGW-w64/TDM64``` install option and you can keep the default install
 
 **3** You need to patch some file to have distutils use the right compiler.
 
-Patch some files under `Python[Version]/lib/distutils/` directory
+Patch some files under `Python[Version]/lib/distutils/` directory.
+
+Below the diff for Python 2.7.14 distutils :
 ```
 diff --git a/ccompiler.py b/ccompiler.py
 index 62506a6..ef3c56f 100644
