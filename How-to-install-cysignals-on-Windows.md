@@ -1,5 +1,7 @@
 ## Building cysignals on Windows
 
+The followings steps have been tested on Windows 8.1
+ 
 ### Install steps on Windows 32-bit platform.
 
 **1**. Download and install MinGW (32 bits) https://sourceforge.net/projects/mingw/?source=typ_redirect.
