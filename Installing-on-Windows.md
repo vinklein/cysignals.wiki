@@ -1,32 +1,61 @@
 ## Building cysignals on Windows
 
-### Install on Windows 32-bit platform.
+### Install steps on Windows 32-bit platform.
 
 **1**. Download and install MinGW (32 bits) https://sourceforge.net/projects/mingw/?source=typ_redirect.
 
-**2**. Add  paths C:\MinGW\bin et C:\MinGW\msys\1.0\bin to your {{{PATH}}} environment variable. 
+**2**. Add  paths ```C:\MinGW\bin;C:\MinGW\msys\1.0\bin;``` to your ```PATH``` environment variable. 
 
-**3**. Installer Python 2.7.9 en version 32 bits. 
-(Une version supérieure à 2.7.9 provoquera le bug suivant :
+**3**. Install Python 2.7.9 32-bit version. 
+Using a more recent python2 version (> 2.7.9) may cause the compilation error below
 ```
  C:\Python27\libs/libpython27.a: error adding symbols: File format not recognized
 ```
-https://github.com/tgalal/yowsup/issues/1468)
+see https://github.com/tgalal/yowsup/issues/1468.
 
-**4**. Modifier distutils.cfg (path Python[Version]/lib/distutils/distutils.cfg). 
+**4**. Modify ```distutils.cfg``` (path `Python[Version]/lib/distutils/distutils.cfg`). 
 
-Créer le fichier si inexistant. 
+Create ```distutils.cfg``` if it don't exist
 
-Insérer :
-
+Insert :
 ```
 [build]
 compiler = mingw32 
 ```
 
-**5**. Upgrader pip. Ouvrir une invite de commande en tant qu'admin et faire ```pip install pip --upgrade```
+**5**. Upgrade pip. 
+
+Open a Windows command shell with administrator rights and do ```pip install pip --upgrade```.
 
 **6**. Install cython with :  ```pip install cython --user```.
 
-**7**. Install cysignals :  git clone et pip install.
+**7**. Install cysignals :  
+```
+git clone https://github.com/sagemath/cysignals
+cd cysignals
+pip install . --user
+```
 
+### Install steps on Windows 64-bit platform.
+
+**1** Install a python 64-bit.
+These install steps has been tested with [python-2.7.14.64](https://www.python.org/ftp/python/2.7.14/python-2.7.14.amd64.msi).
+
+**2** Install TDM-GCC
+
+[TDM-GCC](https://sourceforge.net/projects/tdm-gcc/) provide a suitable MinGW64 environment.
+Choose ```MinGW-w64/TDM64``` install option and you can keep the default install type (TDM-GCC Recommanded, C/C++)
+
+**3** You need to patch some file to have distutils use the right compiler.
+
+Patch some files under `Python[Version]/lib/distutils/` directory
+!!!!!!!!!!!!add diff here!!!!!!!!!!!!!!!!!!!
+
+**4** Install cython with :  ```pip install cython --user```.
+
+**5** Install cysignals :  
+```
+git clone https://github.com/sagemath/cysignals
+cd cysignals
+pip install . --user
+```
