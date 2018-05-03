@@ -41,6 +41,7 @@ These install steps has been tested with [python-2.7.14.64](https://www.python.o
 
 [TDM-GCC](https://sourceforge.net/projects/tdm-gcc/) provide a suitable MinGW64 environment.
 Choose ```MinGW-w64/TDM64``` install option and you can keep the default install type (TDM-GCC Recommanded, C/C++)
+Ensure `C:\TDM-GCC-64\bin` is in your `PATH` environment variable.
 
 **5** Install cython with :  ```pip install cython --user```.
 
